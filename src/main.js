@@ -54,8 +54,8 @@ export async function run() {
 
     // If we are running in the merge deploy mode, run commit checks
     if (mergeDeployMode) {
-      identicalCommitCheck(octokit, context, environment)
-      // always bypass post run logic as they is an entirely alternate workflow from the core branch-deploy Action
+      await identicalCommitCheck(octokit, context, environment)
+      // Always bypass post-run logic because merge deploy mode is an alternate workflow from the core branch-deploy action.
       core.saveState('bypass', 'true')
       return 'success - merge deploy mode'
     }
